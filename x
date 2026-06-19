@@ -6,34 +6,51 @@ namespace Lessons
     {
         static void Main(string[] args)
         {
-            int health = 4, maxHealth = 10;
-            int mana = 5, maxMana = 10;
+            int health = 3;
+            int maxHealt = 10;
+            int maxPercent = 100;
+            int healthInPercent = (health * maxPercent) / maxHealt;
+            int healthPosition = 0;
 
-            DrawBar(health, maxHealth, 0, ConsoleColor.Green);
-            DrawBar(mana, maxMana, 1, ConsoleColor.Yellow);
+            int mana = 5;
+            int maxMana = 10;
+            int manaInPercent = (mana * maxPercent) / maxMana;
+            int manaPosition = 1;
+
+            DrawBar(healthInPercent, maxHealt, healthPosition, ConsoleColor.Green);
+            DrawBar(manaInPercent, maxMana, manaPosition, ConsoleColor.Red);
         }
 
-        static void DrawBar(int value, int maxValue, int position, ConsoleColor color)
+        static void DrawBar(int percent, int barLength, int position, ConsoleColor color)
         {
             ConsoleColor defaultColor = Console.BackgroundColor;
 
-            string bar = "";
-
-            for (int i = 0; i < value; i++)
-                bar = bar + "#";
+            int filledInLife = (percent * barLength) / 100;
+            int emptyLine = barLength - filledInLife;
 
             Console.SetCursorPosition(0, position);
             Console.Write("|");
+
             Console.BackgroundColor = color;
-            Console.Write(bar);
+            string filledBar = GetString('#', filledInLife);
+            Console.Write(filledBar);
+            
             Console.BackgroundColor = defaultColor;
 
-            bar = "";
+            string emptyBar = GetString('_', emptyLine);
+            Console.Write(emptyBar + "|");
+        }
 
-            for (int i = value; i < maxValue; i++)
-                bar = bar + "_";
+        static string GetString(char symbol, int count)
+        {
+            string result = "";
 
-            Console.Write(bar + "|");
+            for (int i = 0; i < count; i++)
+            {
+                result = result + symbol;
+            }
+
+            return result;
         }
     }
 }
